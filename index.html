@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Chess - Pure JS</title>
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+	<div class="app">
+		<header class="header">
+			<h1>Chess</h1>
+			<div class="controls">
+				<button id="newGameBtn" class="btn">New Game</button>
+				<button id="flipBtn" class="btn">Flip Board</button>
+			</div>
+		</header>
+
+		<main class="main">
+			<section class="board-wrapper">
+				<div class="labels left-labels" id="leftLabels"></div>
+				<div id="board" class="board" aria-label="Chess board"></div>
+				<div class="labels bottom-labels" id="bottomLabels"></div>
+				
+				<!-- Checkmate Notification Overlay -->
+				<div id="checkmateOverlay" class="checkmate-overlay hidden">
+					<div class="checkmate-content">
+						<div class="checkmate-text">CHECKMATE!</div>
+						<div class="checkmate-winner" id="checkmateWinner"></div>
+					</div>
+				</div>
+			</section>
+			<aside class="sidebar">
+				<div id="status" class="status">White to move</div>
+				<div class="legend">
+					<div><span class="legend-sq legend-move"></span> Legal move</div>
+					<div><span class="legend-sq legend-capture"></span> Capture</div>
+					<div><span class="legend-sq legend-selected"></span> Selected</div>
+				</div>
+				<div class="moves">
+					<h3>Moves</h3>
+					<ol id="movesList"></ol>
+				</div>
+			</aside>
+		</main>
+	</div>
+
+	<!-- Promotion Modal -->
+	<div id="promotionModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="promotionTitle">
+		<div class="modal-content">
+			<h3 id="promotionTitle">Promote pawn</h3>
+			<div class="promotion-options" id="promotionOptions"></div>
+			<button class="btn btn-secondary" id="cancelPromotion">Cancel</button>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>
